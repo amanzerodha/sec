@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InvestRight Trading Starter</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">InvestRight API starter</p>
+          <h1>Build a trading workflow around the InvestRight Open API.</h1>
+          <p>
+            This starter app gives you a clean shell for configuring the API base URL, authenticating requests,
+            fetching market data, and placing a simple order.
+          </p>
+        </div>
+        <div class="card">
+          <h2>Connection settings</h2>
+          <label>
+            Base URL
+            <input id="baseUrl" type="text" value="https://api.example.com" />
+          </label>
+          <label>
+            Access token
+            <input id="accessToken" type="password" placeholder="Bearer token" />
+          </label>
+          <label>
+            Quote endpoint
+            <input id="quoteEndpoint" type="text" value="/quote" />
+          </label>
+          <label>
+            Order endpoint
+            <input id="orderEndpoint" type="text" value="/orders" />
+          </label>
+          <label>
+            Redirect URL
+            <input id="redirectUrl" type="text" value="http://localhost:3000/callback" />
+          </label>
+          <label>
+            Postback URL
+            <input id="postbackUrl" type="text" value="http://localhost:3000/postback" />
+          </label>
+          <div class="helper-card">
+            <h3>Shared callback URLs</h3>
+            <p><strong>Redirect URL:</strong> <span id="redirectUrlPreview">http://localhost:3000/callback</span></p>
+            <p><strong>Postback URL:</strong> <span id="postbackUrlPreview">http://localhost:3000/postback</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h2>Market quote</h2>
+          <label>
+            Symbol
+            <input id="symbol" type="text" value="RELIANCE" />
+          </label>
+          <button id="quoteButton" type="button">Fetch quote</button>
+          <pre id="quoteOutput">Waiting for a request…</pre>
+        </div>
+
+        <div class="card">
+          <h2>Place order</h2>
+          <label>
+            Symbol
+            <input id="orderSymbol" type="text" value="RELIANCE" />
+          </label>
+          <label>
+            Side
+            <select id="side">
+              <option value="BUY">BUY</option>
+              <option value="SELL">SELL</option>
+            </select>
+          </label>
+          <label>
+            Quantity
+            <input id="quantity" type="number" min="1" value="1" />
+          </label>
+          <label>
+            Price
+            <input id="price" type="number" min="1" value="2500" />
+          </label>
+          <label>
+            Order type
+            <select id="orderType">
+              <option value="MARKET">MARKET</option>
+              <option value="LIMIT">LIMIT</option>
+            </select>
+          </label>
+          <button id="orderButton" type="button">Place order</button>
+          <pre id="orderOutput">No order submitted yet.</pre>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
